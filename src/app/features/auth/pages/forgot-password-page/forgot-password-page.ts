@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '../../../../core/http/api-error.util';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -41,9 +42,7 @@ export class ForgotPasswordPage {
       next: response => this.successMessage.set(response.message),
       error: (error: HttpErrorResponse) => {
         this.serverError.set(
-          error.status === 429
-            ? 'Изпратени са твърде много заявки. Моля, опитайте отново по-късно.'
-            : 'Заявката не може да бъде изпратена. Моля, опитайте отново.'
+          getApiErrorMessage(error, 'Заявката не може да бъде изпратена. Моля, опитайте отново.')
         );
       },
     });

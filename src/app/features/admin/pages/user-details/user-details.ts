@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '../../../../core/http/api-error.util';
 import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, HostListener, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -148,7 +149,7 @@ export class UserDetails {
         this.dialog.set(null);
         this.load();
       },
-      error: (error: HttpErrorResponse) => this.actionError.set(error.error?.detail ?? 'Действието не може да бъде изпълнено.'),
+      error: (error: HttpErrorResponse) => this.actionError.set(getApiErrorMessage(error, 'Действието не може да бъде изпълнено.')),
     });
   }
 

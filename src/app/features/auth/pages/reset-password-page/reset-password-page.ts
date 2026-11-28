@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '../../../../core/http/api-error.util';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
@@ -51,9 +52,7 @@ export class ResetPasswordPage {
     }).pipe(finalize(() => this.submitting.set(false))).subscribe({
       next: () => this.succeeded.set(true),
       error: (error: HttpErrorResponse) => this.serverError.set(
-        error.status === 400
-          ? (error.error?.detail ?? 'Линкът за възстановяване е невалиден или е изтекъл.')
-          : 'Паролата не може да бъде променена. Моля, опитайте отново.'
+        getApiErrorMessage(error, 'Паролата не може да бъде променена. Моля, опитайте отново.')
       ),
     });
   }

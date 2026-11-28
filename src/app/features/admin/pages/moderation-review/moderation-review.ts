@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '../../../../core/http/api-error.util';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
@@ -117,7 +118,6 @@ export class ModerationReview {
   }
 
   private validationMessage(error: HttpErrorResponse): string {
-    const errors = error.error?.errors as Record<string, string[]> | undefined;
-    return errors ? Object.values(errors).flat()[0] ?? 'Ресурсът не можа да бъде отхвърлен.' : 'Ресурсът не можа да бъде отхвърлен.';
+    return getApiErrorMessage(error, 'Ресурсът не можа да бъде отхвърлен.');
   }
 }

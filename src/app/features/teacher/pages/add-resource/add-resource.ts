@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '../../../../core/http/api-error.util';
 import {
   Component,
   computed,
@@ -431,30 +432,6 @@ export class AddResource {
   }
 
   private getSubmitError(error: unknown): string {
-    if (!(error instanceof HttpErrorResponse)) {
-      return 'Ресурсът не беше изпратен. Моля, опитайте отново.';
-    }
-
-    const response = error.error;
-
-    if (typeof response === 'string' && response.trim()) {
-      return response;
-    }
-
-    if (response?.message) {
-      return response.message;
-    }
-
-    if (response?.errors) {
-      const validationMessages = Object.values(response.errors)
-        .flatMap(value => Array.isArray(value) ? value : [value])
-        .filter((value): value is string => typeof value === 'string');
-
-      if (validationMessages.length > 0) {
-        return validationMessages.join(' ');
-      }
-    }
-
-    return 'Ресурсът не беше изпратен. Моля, опитайте отново.';
+    return getApiErrorMessage(error, 'Ресурсът не беше изпратен. Моля, опитайте отново.');
   }
 }

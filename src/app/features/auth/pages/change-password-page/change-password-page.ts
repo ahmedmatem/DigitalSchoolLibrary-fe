@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '../../../../core/http/api-error.util';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
@@ -47,9 +48,7 @@ export class ChangePasswordPage {
     ).subscribe({
       next: user => void this.router.navigateByUrl(getDefaultRouteForRoles(user.roles)),
       error: (error: HttpErrorResponse) => this.serverError.set(
-        error.status === 400
-          ? (error.error?.detail ?? 'Настоящата парола е неправилна или новата парола не отговаря на изискванията.')
-          : 'Паролата не може да бъде променена. Моля, опитайте отново.'
+        getApiErrorMessage(error, 'Паролата не може да бъде променена. Моля, опитайте отново.')
       ),
     });
   }

@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '../../../../core/http/api-error.util';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -95,7 +96,7 @@ export class UserEdit {
     }).pipe(finalize(() => this.submitting.set(false)), takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: updated => { this.toastr.success('Профилът е обновен.'); void this.router.navigate(['/admin/users', updated.id]); },
-        error: (error: HttpErrorResponse) => this.serverError.set(error.error?.detail ?? 'Профилът не може да бъде обновен.'),
+        error: (error: HttpErrorResponse) => this.serverError.set(getApiErrorMessage(error, 'Профилът не може да бъде обновен.')),
       });
   }
 }

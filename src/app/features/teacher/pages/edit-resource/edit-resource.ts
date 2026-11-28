@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '../../../../core/http/api-error.util';
 import {
   Component,
   DestroyRef,
@@ -621,30 +622,6 @@ export class EditResource {
   }
 
   private getSubmitError(error: unknown): string {
-    if (!(error instanceof HttpErrorResponse)) {
-      return 'Промените не бяха запазени. Моля, опитайте отново.';
-    }
-
-    const response = error.error;
-
-    if (typeof response === 'string' && response.trim()) {
-      return response;
-    }
-
-    if (response?.message) {
-      return response.message;
-    }
-
-    if (response?.errors) {
-      const messages = Object.values(response.errors)
-        .flatMap(value => Array.isArray(value) ? value : [value])
-        .filter((value): value is string => typeof value === 'string');
-
-      if (messages.length) {
-        return messages.join(' ');
-      }
-    }
-
-    return 'Промените не бяха запазени. Моля, опитайте отново.';
+    return getApiErrorMessage(error, 'Промените не бяха запазени. Моля, опитайте отново.');
   }
 }

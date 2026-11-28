@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '../../../../core/http/api-error.util';
 import {
   Component,
   DestroyRef,
@@ -329,41 +330,7 @@ export class RegisterPage {
 
 
   private getRegistrationError(error: HttpErrorResponse): string {
-
-    if (error.status === 400) {
-
-      if (error.error?.errors) {
-
-        const errors = Object.values(
-          error.error.errors
-        ).flat();
-
-        const firstError =
-          errors.find(
-            value => typeof value === 'string'
-          );
-
-        if (typeof firstError === 'string') {
-
-          return firstError;
-        }
-      }
-
-
-      if (typeof error.error?.detail === 'string') {
-
-        return error.error.detail;
-      }
-
-
-      if (typeof error.error?.message === 'string') {
-
-        return error.error.message;
-      }
-    }
-
-
-    return 'Регистрацията не беше успешна. Моля, опитайте отново.';
+    return getApiErrorMessage(error, 'Регистрацията не беше успешна. Моля, опитайте отново.');
   }
 
 

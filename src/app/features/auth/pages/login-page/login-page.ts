@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '../../../../core/http/api-error.util';
 import { Component, inject, signal } from '@angular/core';
 import {
   FormBuilder,
@@ -91,15 +92,14 @@ export class LoginPage {
         error: (error: HttpErrorResponse) => {
           if (error.status === 401) {
             this.serverError.set(
-              error.error?.message ??
-                'Невалиден имейл или парола.'
+              'Невалиден имейл или парола.'
             );
 
             return;
           }
 
           this.serverError.set(
-            'Неуспешен вход. Моля, опитайте отново.'
+            getApiErrorMessage(error, 'Неуспешен вход. Моля, опитайте отново.')
           );
         },
       });

@@ -85,3 +85,30 @@ may block third-party cookies across unrelated sites; prefer same-site hosting.
 
 Checks: `npm test -- --watch=false` and `npm run build`. Serve development with
 `npm start`; trust the backend's development HTTPS certificate on your machine.
+
+## API error messages
+
+`core/http/api-error.util.ts` is the single business-error message parser used
+by authentication, teacher resource submission and admin action forms. It reads
+400 validation arrays before ProblemDetails detail/legacy message fields,
+translates common Identity password codes, and maps network failures plus
+401/403/404/409/429 to Bulgarian messages. Other statuses use a contextual safe
+fallback. Raw text/HTML responses and 5xx diagnostics are never displayed.
+
+The existing pages retain inline/toast ownership, loading cleanup and routing;
+there is no additional global error interceptor, duplicate toast or automatic
+logout/redirect on request failure. Existing read/view flows already use safe
+fixed messages and resource-not-found states. Login intentionally reports invalid
+credentials for its own 401 instead of a generic expired-session message.
+
+The backend error contract is ProblemDetails (`status`, `title`, `detail`,
+`instance`, and `errors` for validation). The parser still accepts a legacy 400
+message body for compatibility. API validation messages are treated as trusted
+business text and rendered through Angular text interpolation, never innerHTML.
+Do not place exception diagnostics, submitted passwords or reset tokens in those
+business messages. Auth/session bootstrap keeps its existing anonymous fallback
+on a failed /me request; no retry or session-state redesign is included here.
+
+Tests cover message selection, Identity translation, malformed payloads, 5xx
+redaction and actual change-password form failures/loading cleanup. Use
+`npm test -- --watch=false` and `npm run build` after changes.
