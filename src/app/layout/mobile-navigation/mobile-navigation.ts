@@ -1,3 +1,4 @@
+import { DialogFocusDirective } from '../../shared/directives/dialog-focus.directive';
 import {
   Component,
   computed,
@@ -30,7 +31,7 @@ import { getAppNavigation } from '../../core/navigation/app-navigation.config';
 
 @Component({
   selector: 'sl-mobile-navigation',
-  imports: [
+  imports: [DialogFocusDirective,
     RouterLink,
     RouterLinkActive,
     IconButton,

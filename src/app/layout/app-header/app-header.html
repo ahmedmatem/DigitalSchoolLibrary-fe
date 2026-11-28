@@ -75,7 +75,7 @@
             type="button"
             class="app-header__profile"
             [attr.aria-expanded]="profileMenuOpen()"
-            aria-haspopup="menu"
+            [attr.aria-controls]="profileMenuOpen() ? 'profile-navigation' : null"
             (click)="toggleProfileMenu($event)"
           >
 
@@ -103,7 +103,7 @@
 
             <div
               class="profile-menu"
-              role="menu"
+              role="navigation" id="profile-navigation" aria-label="Профил и навигация"
               (click)="$event.stopPropagation()"
             >
 
@@ -142,7 +142,6 @@
               <a
                 class="profile-menu__item"
                 routerLink="/profile"
-                role="menuitem"
                 (click)="closeProfileMenu()"
               >
                 <svg lucideUserRound></svg>
@@ -160,7 +159,6 @@
                 <a
                   class="profile-menu__item"
                   routerLink="/my-library"
-                  role="menuitem"
                   (click)="closeProfileMenu()"
                 >
                   <svg lucideBookmark></svg>
@@ -180,7 +178,6 @@
                 <a
                   class="profile-menu__item"
                   routerLink="/teacher"
-                  role="menuitem"
                   (click)="closeProfileMenu()"
                 >
                   <svg lucideFolderCog></svg>
@@ -194,7 +191,6 @@
                 <a
                   class="profile-menu__item"
                   routerLink="/teacher/resources/new"
-                  role="menuitem"
                   (click)="closeProfileMenu()"
                 >
                   <svg lucidePlus></svg>
@@ -214,7 +210,6 @@
                 <a
                   class="profile-menu__item"
                   routerLink="/admin/moderation"
-                  role="menuitem"
                   (click)="closeProfileMenu()"
                 >
                   <svg lucideShieldCheck></svg>
@@ -228,7 +223,6 @@
                 <a
                   class="profile-menu__item"
                   routerLink="/admin/users"
-                  role="menuitem"
                   (click)="closeProfileMenu()"
                 >
                   <svg lucideFolderCog></svg>
@@ -255,7 +249,6 @@
                   profile-menu__item
                   profile-menu__item--logout
                 "
-                role="menuitem"
                 [disabled]="loggingOut()"
                 (click)="logout()"
               >

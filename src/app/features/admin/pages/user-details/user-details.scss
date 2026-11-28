@@ -1,7 +1,7 @@
 .user-details { display: grid; gap: var(--sl-space-5); }
 .user-details__back { width: fit-content; color: var(--sl-color-primary); font-size: 13px; font-weight: 600; text-decoration: none; }
 .user-details__back:hover { text-decoration: underline; }
-.user-details__back:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 3px; border-radius: 3px; }
+.user-details__back:focus-visible { outline: 2px solid var(--sl-color-primary); outline-offset: 3px; border-radius: 3px; }
 .user-details__heading { display: flex; align-items: start; justify-content: space-between; gap: var(--sl-space-4); }
 .user-details__heading h1 { margin: 0; color: var(--sl-color-primary); font-size: 34px; line-height: 1.2; }
 .user-details__heading p { margin: var(--sl-space-2) 0 0; color: var(--sl-color-text-secondary); }
@@ -68,7 +68,7 @@
 .action-dialog form { margin-top: var(--sl-space-4); }
 .action-dialog label { display: grid; gap: 6px; color: var(--sl-color-text-secondary); font-size: 12px; font-weight: 600; }
 .action-dialog input, .action-dialog textarea { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid var(--sl-color-border); border-radius: var(--sl-radius-md); color: var(--sl-color-text-primary); background: var(--sl-color-surface); font: inherit; resize: vertical; }
-.action-dialog input:focus-visible, .action-dialog textarea:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
+.action-dialog input:focus-visible, .action-dialog textarea:focus-visible { outline: 2px solid var(--sl-color-primary); outline-offset: 2px; }
 .action-dialog small { display: block; margin-top: 6px; color: var(--sl-color-error); }
 .action-dialog__error { margin-top: var(--sl-space-4); padding: 10px 12px; border: 1px solid var(--sl-color-error-border); border-radius: var(--sl-radius-md); color: var(--sl-color-error); background: var(--sl-color-error-bg-subtle); font-size: 12px; }
 .action-dialog__buttons { display: flex; justify-content: flex-end; gap: var(--sl-space-3); margin-top: var(--sl-space-5); }
@@ -96,3 +96,5 @@
 @media (max-width: 450px) { .user-summary { grid-template-columns: 1fr; } }
 @keyframes details-pulse { 50% { opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { .details-skeleton__title, .details-skeleton__card { animation: none; } }
+
+.action-dialog { max-height: calc(100dvh - var(--sl-space-6)); overflow-y: auto; }

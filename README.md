@@ -112,3 +112,50 @@ on a failed /me request; no retry or session-state redesign is included here.
 Tests cover message selection, Identity translation, malformed payloads, 5xx
 redaction and actual change-password form failures/loading cleanup. Use
 `npm test -- --watch=false` and `npm run build` after changes.
+
+## UI and accessibility review (Sprint 9)
+
+The review used the existing Figma "01 — Screens" and "04 — Admin Users &
+Password Recovery" pages as references. Layout and the semantic --sl-* palette
+were retained. Muted/subtle text and warning text were darkened for readable
+contrast; focus rings use the existing primary token. The document language is
+Bulgarian. AppShell owns the single main landmark and a keyboard skip link;
+routed page sections no longer introduce nested main landmarks.
+
+Auth forms expose aria-invalid and conditional error associations, announce
+important validation errors, and expose submitting state. Resource cards use
+separate native open/save buttons so bookmark Enter activation cannot navigate.
+Admin users expose consistent table/row/cell semantics, including mobile column
+headers. Important moderation errors are announced as alerts.
+
+One shared DialogFocusDirective supplies focus entry, Tab/Shift+Tab containment,
+Escape output, background inertness, scroll locking and focus restoration for
+the existing admin, archive and mobile navigation panels. Existing processing
+close guards remain in the components. Profile navigation is a native link
+list disclosure, not an ARIA menu requiring arrow-key menu semantics.
+
+Verification in this review:
+
+1. Login/register/forgot/reset/change password: screenshots, form semantics and
+   contrast checked; invalid login and missing confirmation errors checked.
+2. Student catalog/saved resources/details: rendered and contrast checked.
+3. Teacher list/create/details/edit: rendered; archive Escape/focus restoration
+   and keyboard native file chooser checked.
+4. Admin users/details/edit/moderation: rendered; dialog focus/Tab/Escape and
+   background inertness checked; responsive user list at 320/768/1440 pixels.
+5. Shared navigation: keyboard skip link, mobile drawer and profile disclosure
+   Escape/focus restoration checked.
+
+The browser run used isolated synthetic API responses, not real accounts or
+live SQL/storage/email. Axe WCAG A/AA checks found no violations in the 18
+captured page states and the admin modal; no horizontal page overflow or
+JavaScript runtime exceptions were observed in those states. This is scoped
+verification, not a full WCAG certification. Native screen-reader testing,
+real user datasets, real uploads and a future dark palette need separate
+verification. Empty lists and limited fixture lookups do not establish that
+all populated-data combinations or every loading/error variant were tested.
+
+Persistent unit regressions cover modal focus containment/restoration/close
+guards, independent card actions and password error associations. Run
+`npm test -- --watch=false` and `npm run build`. The browser audit tooling was
+kept outside the application; no runtime framework or npm dependency was added.

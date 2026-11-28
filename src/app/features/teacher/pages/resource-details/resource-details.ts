@@ -1,3 +1,4 @@
+import { DialogFocusDirective } from '../../../../shared/directives/dialog-focus.directive';
 import {
   Component,
   DestroyRef,
@@ -33,7 +34,7 @@ import { ResourceCollectionType } from '../../../../core/resources/models/resour
 
 @Component({
   selector: 'sl-teacher-resource-details',
-  imports: [
+  imports: [DialogFocusDirective,
     DatePipe,
     DecimalPipe,
     PageContainer,

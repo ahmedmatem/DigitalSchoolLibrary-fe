@@ -182,7 +182,7 @@
 
 .app-header__profile:focus-visible {
   outline:
-    2px solid var(--sl-color-accent);
+    2px solid var(--sl-color-primary);
 
   outline-offset: 2px;
 }
@@ -402,7 +402,7 @@
 
 .profile-menu__item:focus-visible {
   outline:
-    2px solid var(--sl-color-accent);
+    2px solid var(--sl-color-primary);
 
   outline-offset: -2px;
 }

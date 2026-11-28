@@ -1,5 +1,5 @@
 <sl-page-container>
-  <main class="user-details">
+  <section class="user-details">
     <a class="user-details__back" routerLink="/admin/users">← Назад към потребителите</a>
 
     @if (loading()) {
@@ -99,7 +99,8 @@
 
       @if (dialog()) {
         <div class="dialog-backdrop" (click)="closeDialog()">
-          <section class="action-dialog" role="dialog" aria-modal="true" aria-labelledby="action-dialog-title" (click)="$event.stopPropagation()">
+          <section class="action-dialog"
+    slDialogFocus (slDialogEscape)="closeDialog()" role="dialog" aria-modal="true" aria-labelledby="action-dialog-title" (click)="$event.stopPropagation()">
             <h2 id="action-dialog-title">{{ dialogTitle() }}</h2>
 
             @if (dialog() === 'promote') {
@@ -114,9 +115,11 @@
             } @else {
               <p>След вход с временната парола потребителят задължително ще трябва да я смени.</p>
               <form [formGroup]="resetForm">
-                <label><span>Временна парола</span><input type="password" formControlName="temporaryPassword" autocomplete="new-password" /></label>
+                <label><span>Временна парола</span><input type="password" formControlName="temporaryPassword" autocomplete="new-password"
+                  [attr.aria-invalid]="resetForm.controls.temporaryPassword.touched && resetForm.controls.temporaryPassword.invalid ? 'true' : null"
+                  [attr.aria-describedby]="resetForm.controls.temporaryPassword.touched && resetForm.controls.temporaryPassword.invalid ? 'temporary-password-error' : null" /></label>
                 @if (resetForm.controls.temporaryPassword.touched && resetForm.controls.temporaryPassword.invalid) {
-                  <small role="alert">Използвайте поне 6 символа, малка буква и цифра.</small>
+                  <small id="temporary-password-error" role="alert">Използвайте поне 6 символа, малка буква и цифра.</small>
                 }
               </form>
             }
@@ -132,5 +135,5 @@
         </div>
       }
     }
-  </main>
+  </section>
 </sl-page-container>

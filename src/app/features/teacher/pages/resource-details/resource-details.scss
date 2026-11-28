@@ -431,3 +431,5 @@
     }
   }
 }
+
+.teacher-resource-details__dialog { max-height: calc(100dvh - var(--sl-space-6)); overflow-y: auto; }

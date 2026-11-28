@@ -1,6 +1,7 @@
+import { DialogFocusDirective } from '../../../../shared/directives/dialog-focus.directive';
 import { getApiErrorMessage } from '../../../../core/http/api-error.util';
 import { DatePipe } from '@angular/common';
-import { Component, DestroyRef, HostListener, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -17,7 +18,7 @@ import { PageContainer } from '../../../../layout/page-container/page-container'
 
 @Component({
   selector: 'sl-user-details',
-  imports: [DatePipe, PageContainer, ReactiveFormsModule, RouterLink],
+  imports: [DialogFocusDirective,DatePipe, PageContainer, ReactiveFormsModule, RouterLink],
   templateUrl: './user-details.html',
   styleUrl: './user-details.scss',
 })
@@ -160,6 +161,4 @@ export class UserDetails {
       : 'Задаване на временна парола';
   }
 
-  @HostListener('document:keydown.escape')
-  onEscape(): void { this.closeDialog(); }
 }

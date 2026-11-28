@@ -229,7 +229,9 @@ export class AppHeader {
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
-
-    this.closeProfileMenu();
+    if (this.profileMenuOpen()) {
+      this.closeProfileMenu();
+      this.elementRef.nativeElement.querySelector('.app-header__profile')?.focus();
+    }
   }
 }

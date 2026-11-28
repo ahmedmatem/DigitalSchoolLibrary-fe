@@ -87,7 +87,7 @@
           </span>
         </aside>
 
-        <main class="teacher-resource-details__content">
+        <section class="teacher-resource-details__content">
           @if (item.author) {
             <p class="teacher-resource-details__author">
               Автор: {{ item.author }}
@@ -181,7 +181,7 @@
               </p>
             }
           </section>
-        </main>
+        </section>
       </div>
     }
   </section>
@@ -194,6 +194,7 @@
     >
       <section
         class="teacher-resource-details__dialog"
+    slDialogFocus (slDialogEscape)="closeArchiveDialog()"
         role="dialog"
         aria-modal="true"
         aria-labelledby="archive-dialog-title"
