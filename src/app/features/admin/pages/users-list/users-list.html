@@ -1,5 +1,5 @@
 <sl-page-container>
-  <main class="users-page">
+  <section class="users-page">
     <header class="users-page__heading">
       <div>
         <h1>Управление на потребители</h1>
@@ -93,26 +93,26 @@
         }
       </section>
     } @else {
-      <section class="users-table" aria-label="Списък с потребители">
+      <section class="users-table" role="table" aria-label="Списък с потребители">
         <div class="users-table__head" role="row">
-          <span>Потребител</span><span>Роля</span><span>Клас</span><span>Статус</span><span></span>
+          <span role="columnheader">Потребител</span><span role="columnheader">Роля</span><span role="columnheader">Клас</span><span role="columnheader">Статус</span><span role="columnheader">Действия</span>
         </div>
         @for (user of users(); track user.id) {
-          <article class="user-row">
-            <div class="user-row__identity">
+          <article class="user-row" role="row">
+            <div class="user-row__identity" role="cell">
               <span class="user-row__avatar">{{ initials(user) }}</span>
               <div><h2>{{ user.fullName }}</h2><p>{{ user.email }}</p></div>
             </div>
-            <div class="user-row__field" data-label="Роля">
+            <div class="user-row__field" role="cell" data-label="Роля">
               <span [class]="'role-badge role-badge--' + user.role.toLowerCase()">{{ roleLabel(user.role) }}</span>
             </div>
-            <div class="user-row__field" data-label="Клас">{{ classLabel(user) }}</div>
-            <div class="user-row__field" data-label="Статус">
+            <div class="user-row__field" role="cell" data-label="Клас">{{ classLabel(user) }}</div>
+            <div class="user-row__field" role="cell" data-label="Статус">
               <span [class]="user.isActive ? 'status-badge status-badge--active' : 'status-badge status-badge--inactive'">
                 {{ user.isActive ? 'Активен' : 'Деактивиран' }}
               </span>
             </div>
-            <a class="user-row__details" [routerLink]="['/admin/users', user.id]">Детайли</a>
+            <div class="user-row__details-cell" role="cell"><a class="user-row__details" [attr.aria-label]="'Детайли за ' + user.fullName" [routerLink]="['/admin/users', user.id]">Детайли</a></div>
           </article>
         }
       </section>
@@ -121,5 +121,5 @@
     @if (showPagination()) {
       <sl-pagination [page]="page()" [pageCount]="totalPages()" (pageChange)="updatePage($event)" />
     }
-  </main>
+  </section>
 </sl-page-container>

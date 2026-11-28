@@ -58,7 +58,7 @@
   display: block;
 
   color:
-    var(--sl-color-accent);
+    var(--sl-color-chip-text);
 
   font-size: 12px;
 
@@ -261,7 +261,7 @@
 
 .register-field__control:focus {
   border:
-    2px solid var(--sl-color-accent);
+    2px solid var(--sl-color-primary);
 
   padding-inline: 13px;
 }
@@ -459,7 +459,7 @@
 
 .register-form__submit:focus-visible {
   outline:
-    2px solid var(--sl-color-accent);
+    2px solid var(--sl-color-primary);
 
   outline-offset: 3px;
 }
@@ -531,7 +531,7 @@
 
 .register-form__login a:focus-visible {
   outline:
-    2px solid var(--sl-color-accent);
+    2px solid var(--sl-color-primary);
 
   outline-offset: 3px;
 

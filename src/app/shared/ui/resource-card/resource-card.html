@@ -1,8 +1,6 @@
 <article
   class="resource-card"
-  tabindex="0"
   (click)="open()"
-  (keydown.enter)="open()"
 >
   <div class="resource-card__cover">
 
@@ -37,7 +35,7 @@
       </div>
 
       <sl-icon-button
-        ariaLabel="Запази ресурса"
+        [ariaLabel]="(resource().isSaved ? 'Премахни от запазени: ' : 'Запази ресурса: ') + resource().title"
         variant="ghost"
         size="sm"
         (click)="toggleSaved($event)"
@@ -52,7 +50,7 @@
     </div>
 
     <h3 class="resource-card__title">
-      {{ resource().title }}
+      <button type="button" class="resource-card__open" (click)="$event.stopPropagation(); open()">{{ resource().title }}</button>
     </h3>
 
     @if (resource().author) {

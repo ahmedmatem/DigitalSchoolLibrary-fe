@@ -1,5 +1,5 @@
 <sl-page-container>
-  <main class="user-edit">
+  <section class="user-edit">
     @if (user(); as currentUser) { <a class="user-edit__back" [routerLink]="['/admin/users', currentUser.id]">← Назад към профила</a> }
     @else { <a class="user-edit__back" routerLink="/admin/users">← Назад към потребителите</a> }
 
@@ -34,5 +34,5 @@
         </div>
       </form>
     }
-  </main>
+  </section>
 </sl-page-container>

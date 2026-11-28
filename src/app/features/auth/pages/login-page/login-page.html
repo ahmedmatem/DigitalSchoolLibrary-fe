@@ -1,4 +1,4 @@
-<main class="login-page">
+<section class="login-page">
   <section
     class="login-page__intro"
     aria-labelledby="login-intro-title"
@@ -7,12 +7,12 @@
       ДИГИТАЛНА УЧИЛИЩНА БИБЛИОТЕКА
     </span>
 
-    <h1
+    <h2
       id="login-intro-title"
       class="login-page__intro-title"
     >
       Добре дошли отново
-    </h1>
+    </h2>
 
     <p class="login-page__intro-text">
       Влезте, за да достъпите ресурсите за вашия клас,
@@ -25,12 +25,12 @@
     class="login-card"
     aria-labelledby="login-title"
   >
-    <h2
+    <h1
       id="login-title"
       class="login-card__title"
     >
       Вход
-    </h2>
+    </h1>
 
     <p class="login-card__description">
       Влезте в профила си, за да отваряте ресурси
@@ -39,7 +39,7 @@
 
     <form
       class="login-form"
-      [formGroup]="form"
+      [formGroup]="form" [attr.aria-busy]="submitting() || null"
       (ngSubmit)="submit()"
       novalidate
     >
@@ -61,14 +61,14 @@
           formControlName="email"
           autocomplete="email"
           placeholder="name@example.com"
-          aria-describedby="login-email-error"
-        />
+            [attr.aria-invalid]="(form.controls.email.touched && (form.controls.email.invalid)) ? 'true' : null"
+            [attr.aria-describedby]="(form.controls.email.touched && (form.controls.email.invalid)) ? 'login-email-error' : null" />
 
         @if (email.touched && email.invalid) {
           <p
             id="login-email-error"
             class="login-field__error"
-          >
+           role="alert">
             @if (email.hasError('required')) {
               Имейлът е задължителен.
             } @else if (email.hasError('email')) {
@@ -99,14 +99,14 @@
           formControlName="password"
           autocomplete="current-password"
           placeholder="Въведете парола"
-          aria-describedby="login-password-error"
-        />
+            [attr.aria-invalid]="(form.controls.password.touched && (form.controls.password.invalid)) ? 'true' : null"
+            [attr.aria-describedby]="(form.controls.password.touched && (form.controls.password.invalid)) ? 'login-password-error' : null" />
 
         @if (password.touched && password.invalid) {
           <p
             id="login-password-error"
             class="login-field__error"
-          >
+           role="alert">
             Паролата е задължителна.
           </p>
         }
@@ -180,4 +180,4 @@
       </p>
     </form>
   </section>
-</main>
+</section>

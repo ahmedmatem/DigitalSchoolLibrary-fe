@@ -29,4 +29,22 @@ describe('ChangePasswordPage server failures', () => {
     expect(fixture.nativeElement.textContent).toContain(message);
     expect(fixture.nativeElement.textContent).not.toContain('secret');
   });
+  it('associates a missing confirmation error with the input for assistive technology', async () => {
+    const changePassword = vi.fn();
+    await TestBed.configureTestingModule({
+      imports: [ChangePasswordPage],
+      providers: [provideRouter([]), { provide: AuthStateService, useValue: { changePassword } }],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(ChangePasswordPage);
+    const page = fixture.componentInstance;
+    page.form.setValue({ currentPassword: 'old123', newPassword: 'newpass1', confirmNewPassword: '' });
+    page.submit();
+    fixture.detectChanges();
+    const input = fixture.nativeElement.querySelector('#change-confirm-password') as HTMLInputElement;
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    const error = fixture.nativeElement.querySelector('#' + input.getAttribute('aria-describedby')) as HTMLElement;
+    expect(error.textContent).toContain('Потвърдете паролата');
+    expect(error.getAttribute('role')).toBe('alert');
+    expect(changePassword).not.toHaveBeenCalled();
+  });
 });

@@ -9,6 +9,8 @@
   [class.sl-button--md]="size() === 'md'"
   [class.sl-button--lg]="size() === 'lg'"
 
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-busy]="loading() || null"
   [disabled]="disabled() || loading()"
   [attr.type]="type()"
 >

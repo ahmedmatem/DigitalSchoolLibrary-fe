@@ -1,4 +1,4 @@
-<main class="register-page">
+<section class="register-page">
 
   <section
     class="register-page__intro"
@@ -9,12 +9,12 @@
       НОВ ПРОФИЛ
     </span>
 
-    <h1
+    <h2
       id="register-intro-title"
       class="register-page__intro-title"
     >
       Вашата библиотека, според вашия клас
-    </h1>
+    </h2>
 
     <p class="register-page__intro-text">
       След регистрация ще виждате персонализиран
@@ -30,12 +30,12 @@
     aria-labelledby="register-title"
   >
 
-    <h2
+    <h1
       id="register-title"
       class="register-card__title"
     >
       Регистрация
-    </h2>
+    </h1>
 
     <p class="register-card__description">
       Създайте ученически профил за достъп до
@@ -45,7 +45,7 @@
 
     <form
       class="register-form"
-      [formGroup]="form"
+      [formGroup]="form" [attr.aria-busy]="submitting() || null"
       (ngSubmit)="submit()"
       novalidate
     >
@@ -73,11 +73,12 @@
             formControlName="firstName"
             autocomplete="given-name"
             placeholder="Име"
-          />
+            [attr.aria-invalid]="(form.controls.firstName.touched && (form.controls.firstName.invalid)) ? 'true' : null"
+            [attr.aria-describedby]="(form.controls.firstName.touched && (form.controls.firstName.invalid)) ? 'register-first-name-error' : null" />
 
           @if (firstName.touched && firstName.invalid) {
 
-            <p class="register-field__error">
+            <p class="register-field__error" id="register-first-name-error" role="alert">
 
               @if (firstName.hasError('required')) {
 
@@ -118,11 +119,12 @@
             formControlName="fatherName"
             autocomplete="additional-name"
             placeholder="Презиме"
-          />
+            [attr.aria-invalid]="(form.controls.fatherName.touched && (form.controls.fatherName.invalid)) ? 'true' : null"
+            [attr.aria-describedby]="(form.controls.fatherName.touched && (form.controls.fatherName.invalid)) ? 'register-father-name-error' : null" />
 
           @if (fatherName.touched && fatherName.invalid) {
 
-            <p class="register-field__error">
+            <p class="register-field__error" id="register-father-name-error" role="alert">
 
               @if (fatherName.hasError('required')) {
 
@@ -169,11 +171,12 @@
             formControlName="lastName"
             autocomplete="family-name"
             placeholder="Фамилия"
-          />
+            [attr.aria-invalid]="(form.controls.lastName.touched && (form.controls.lastName.invalid)) ? 'true' : null"
+            [attr.aria-describedby]="(form.controls.lastName.touched && (form.controls.lastName.invalid)) ? 'register-last-name-error' : null" />
 
           @if (lastName.touched && lastName.invalid) {
 
-            <p class="register-field__error">
+            <p class="register-field__error" id="register-last-name-error" role="alert">
 
               @if (lastName.hasError('required')) {
 
@@ -210,11 +213,12 @@
             formControlName="email"
             autocomplete="email"
             placeholder="name@example.com"
-          />
+            [attr.aria-invalid]="(form.controls.email.touched && (form.controls.email.invalid)) ? 'true' : null"
+            [attr.aria-describedby]="(form.controls.email.touched && (form.controls.email.invalid)) ? 'register-email-error' : null" />
 
           @if (email.touched && email.invalid) {
 
-            <p class="register-field__error">
+            <p class="register-field__error" id="register-email-error" role="alert">
 
               @if (email.hasError('required')) {
 
@@ -257,11 +261,12 @@
             formControlName="password"
             autocomplete="new-password"
             placeholder="Минимум 6 символа"
-          />
+            [attr.aria-invalid]="(form.controls.password.touched && (form.controls.password.invalid)) ? 'true' : null"
+            [attr.aria-describedby]="(form.controls.password.touched && (form.controls.password.invalid)) ? 'register-password-error' : null" />
 
           @if (password.touched && password.invalid) {
 
-            <p class="register-field__error">
+            <p class="register-field__error" id="register-password-error" role="alert">
 
               @if (password.hasError('required')) {
 
@@ -306,19 +311,20 @@
             formControlName="confirmPassword"
             autocomplete="new-password"
             placeholder="Повторете паролата"
-          />
+            [attr.aria-invalid]="(form.controls.confirmPassword.touched && (form.controls.confirmPassword.invalid || form.hasError('passwordMismatch'))) ? 'true' : null"
+            [attr.aria-describedby]="(form.controls.confirmPassword.touched && (form.controls.confirmPassword.invalid || form.hasError('passwordMismatch'))) ? 'register-confirm-password-error' : null" />
 
           @if (confirmPassword.touched) {
 
             @if (confirmPassword.hasError('required')) {
 
-              <p class="register-field__error">
+              <p class="register-field__error" id="register-confirm-password-error" role="alert">
                 Потвърждението на паролата е задължително.
               </p>
 
             } @else if (form.hasError('passwordMismatch')) {
 
-              <p class="register-field__error">
+              <p class="register-field__error" id="register-confirm-password-error" role="alert">
                 Паролите не съвпадат.
               </p>
 
@@ -351,7 +357,7 @@
               register-field__control--select
             "
             formControlName="gradeLevelId"
-          >
+            [attr.aria-invalid]="(form.controls.gradeLevelId.touched && (form.controls.gradeLevelId.invalid)) ? 'true' : null" >
 
             <option [ngValue]="null">
               @if (loadingGradeLevels()) {
@@ -393,7 +399,7 @@
               register-field__control--select
             "
             formControlName="schoolClassId"
-          >
+            [attr.aria-invalid]="(form.controls.schoolClassId.touched && (form.controls.schoolClassId.invalid)) ? 'true' : null" >
 
             <option [ngValue]="null">
 
@@ -514,4 +520,4 @@
 
   </section>
 
-</main>
+</section>

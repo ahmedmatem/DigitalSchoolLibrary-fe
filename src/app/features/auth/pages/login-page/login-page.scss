@@ -42,7 +42,7 @@
 .login-page__eyebrow {
   display: block;
 
-  color: var(--sl-color-accent);
+  color: var(--sl-color-chip-text);
 
   font-size: 12px;
   font-weight: 600;
@@ -184,7 +184,7 @@
 }
 
 .login-field__control:focus {
-  border: 2px solid var(--sl-color-accent);
+  border: 2px solid var(--sl-color-primary);
   padding-inline: 13px;
 }
 
@@ -272,7 +272,7 @@
 }
 
 .remember-me__input:focus-visible + .remember-me__box {
-  outline: 2px solid var(--sl-color-accent);
+  outline: 2px solid var(--sl-color-primary);
   outline-offset: 2px;
 }
 
@@ -298,7 +298,7 @@
 }
 
 .login-form__forgot-password:focus-visible {
-  outline: 2px solid var(--sl-color-accent);
+  outline: 2px solid var(--sl-color-primary);
   outline-offset: 3px;
   border-radius: 3px;
 }
@@ -367,7 +367,7 @@
 }
 
 .login-form__submit:focus-visible {
-  outline: 2px solid var(--sl-color-accent);
+  outline: 2px solid var(--sl-color-primary);
   outline-offset: 3px;
 }
 
@@ -452,7 +452,7 @@
 }
 
 .login-form__register a:focus-visible {
-  outline: 2px solid var(--sl-color-accent);
+  outline: 2px solid var(--sl-color-primary);
   outline-offset: 3px;
   border-radius: 3px;
 }

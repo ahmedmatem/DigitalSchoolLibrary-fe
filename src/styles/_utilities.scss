@@ -6,3 +6,15 @@
 
   margin-inline: auto;
 }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--sl-color-primary);
+  outline-offset: 3px;
+}
+
+.sl-skip-link {
+  position: fixed; z-index: 2000; top: var(--sl-space-3); left: var(--sl-space-4);
+  transform: translateY(-200%); padding: var(--sl-space-3) var(--sl-space-4);
+  background: var(--sl-color-surface); color: var(--sl-color-primary);
+  border-radius: var(--sl-radius-sm);
+}
+.sl-skip-link:focus { transform: none; }

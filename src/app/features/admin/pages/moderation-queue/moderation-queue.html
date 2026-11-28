@@ -1,5 +1,5 @@
 <sl-page-container>
-  <main class="moderation-queue">
+  <section class="moderation-queue">
     <header class="moderation-queue__heading">
       <div><h1>Модерация на ресурси</h1><p>Прегледайте предложенията от учители и вземете решение за публикуване.</p></div>
       <span class="moderation-queue__pending">{{ summary().pending }} чакат преглед</span>
@@ -51,5 +51,5 @@
     }
 
     @if (showPagination()) { <sl-pagination [page]="page()" [pageCount]="totalPages()" (pageChange)="updatePage($event)" /> }
-  </main>
+  </section>
 </sl-page-container>
