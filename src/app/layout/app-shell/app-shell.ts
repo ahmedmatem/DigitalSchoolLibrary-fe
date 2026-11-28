@@ -1,4 +1,5 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { afterNextRender, Component, computed, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { Router, RouterOutlet } from '@angular/router';
 
 import { AppHeader } from '../app-header/app-header';
@@ -20,6 +21,31 @@ import { finalize } from 'rxjs';
 export class AppShell {
   private readonly authState = inject(AuthStateService);
   private readonly router = inject(Router);
+
+  private readonly title = inject(Title);
+  private readonly injector = inject(Injector);
+  private readonly mainContent = viewChild.required<ElementRef<HTMLElement>>('mainContent');
+  private hasActivatedPage = false;
+
+  onPageActivated(): void {
+    const moveFocus = this.hasActivatedPage;
+    this.hasActivatedPage = true;
+
+    afterNextRender(() => {
+      const main = this.mainContent().nativeElement;
+      const heading = main.querySelector<HTMLElement>('h1');
+      const pageName = heading?.textContent?.trim();
+      const siteName = 'Дигитална училищна библиотека';
+      this.title.setTitle(pageName ? `${pageName} | ${siteName}` : siteName);
+
+      // Preserve normal initial-load focus; announce the destination on SPA navigation.
+      if (moveFocus) {
+        const target = heading ?? main;
+        target.tabIndex = -1;
+        target.focus();
+      }
+    }, { injector: this.injector });
+  }
 
   readonly loggingOut = signal(false);
 

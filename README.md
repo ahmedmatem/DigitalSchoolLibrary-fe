@@ -243,6 +243,36 @@ real user datasets, real uploads and a future dark palette need separate
 verification. Empty lists and limited fixture lookups do not establish that
 all populated-data combinations or every loading/error variant were tested.
 
+A follow-up screen-reader preparation check reproduced lost focus on SPA
+navigation and an unchanged generic document title. AppShell now updates the
+document title from the destination H1 after rendering and focuses that heading
+on subsequent route activations (or main when there is no H1). Initial loading
+preserves normal browser focus and the skip link. A router integration regression
+covers initial focus, the destination heading/title and the main fallback.
+The follow-up Chromium run passed nine assertions across accessible field names,
+invalid-field descriptions, SPA focus/title, the polite recovery status region,
+register/reset/change labels and modal naming/background exclusion/focus return.
+Axe found no A/AA violations in six checked states. API responses were synthetic;
+this run did not send email or use real accounts. All 34 unit tests and the
+production build passed.
+
+Native screen-reader acceptance remains pending: this environment has Chromium
+but no installed screen reader or available desktop-control tool. Accessibility
+tree and keyboard checks do not prove spoken output. To finish with NVDA/Firefox
+or VoiceOver/Safari, use synthetic accounts and verify:
+
+1. On login and route navigation, hear the correct page/heading; Tab reaches the
+   skip link and every control in a sensible order.
+2. Login/register/reset/change inputs announce their labels and relevant error
+   descriptions; submit errors are heard without searching for them.
+3. Forgot-password success is announced without moving to a real user's inbox;
+   busy state and server errors are understandable without visual cues.
+4. Admin temporary-password and mobile-navigation dialogs announce their names,
+   keep navigation inside the dialog, hide background content and return focus
+   to the opener after Escape. Also check teacher archive confirmation.
+5. Record reader/browser versions and actual speech observations. Mark each
+   result only after listening; avoid recording credentials or real reset links.
+
 Persistent unit regressions cover modal focus containment/restoration/close
 guards, independent card actions and password error associations. Run
 `npm test -- --watch=false` and `npm run build`. The browser audit tooling was
