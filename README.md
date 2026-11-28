@@ -173,13 +173,33 @@ redirect for every failed request.
 | Protected page redirects to login | Confirm /me succeeds; client guards cannot repair a missing/expired server session |
 | Build fails a size budget | Inspect the affected bundle/style; do not disable budgets without understanding the change |
 
-## CI status
+## CI
 
-At this documentation step, this frontend branch has no GitHub Actions workflow.
-Frontend CI is planned for Sprint 9 step 9; local passing checks are not evidence
-of a GitHub run. The backend's current workflow runs on dev/master pushes and
-PRs targeting master, not ai pushes. Branch protection and deployment are separate
-owner decisions and are not configured by these docs.
+[Frontend checks](.github/workflows/frontend-checks.yml) runs on pushes to dev
+and master and PRs targeting master. Pushes to ai do not trigger it; a PR from
+ai to master still runs a pre-merge check. The workflow must be merged into the
+appropriate branch before its push trigger can run. PR checks happen before
+merge; push checks verify code that has already reached the branch.
+
+The job uses Node 24, caches npm downloads using package-lock.json, and runs:
+
+```sh
+npm ci --legacy-peer-deps
+npm test -- --watch=false
+npm run build
+```
+
+CI/non-watch mode is explicit. The compatibility install flag is the existing
+peer-dependency exception described above, not a fix for that conflict. There
+is no continue-on-error or suppression of real install/test/build failures.
+New commits cancel superseded runs for the same ref. Permissions are read-only;
+no deployment, secrets, external services or database migrations are used.
+
+Local workflow-equivalent checks and YAML validation do not establish that a
+new workflow has run in GitHub. Verify its first dev push/master PR run after
+integration. The backend has its own workflow in its repository. Required merge
+checks need separate owner-managed branch protection; these workflows do not
+configure it and cannot prevent a direct push before it happens.
 
 ## UI and accessibility review (Sprint 9)
 
