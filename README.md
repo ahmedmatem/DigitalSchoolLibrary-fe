@@ -1,117 +1,185 @@
-# SchoolLibraryClient
+# Digital School Library — frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
+Angular 22 standalone client for the Digital School Library. It provides the
+public/student catalog, saved resources, teacher resource management and admin
+moderation/user management. The UI is Bulgarian. The separate
+[backend repository](https://github.com/ahmedmatem/DigitalSchoolLibrary) supplies
+the ASP.NET Core Identity API, SQL database, Resend and R2 integration.
 
-## Development server
+## Stack and structure
 
-To start a local development server, run:
+The client uses standalone/lazy-loaded routes, signals, Reactive Forms, SCSS
+semantic design tokens, Vitest/jsdom and cookie-based authentication.
 
-```bash
-ng serve
+| Path | Responsibility |
+| --- | --- |
+| src/app/core | API/config, authentication, guards, data-access services and error messages |
+| src/app/features | Auth, catalog/student, teacher and admin pages |
+| src/app/layout | App shell, header, mobile navigation and page container |
+| src/app/shared | Reusable UI components and existing-panel focus behavior |
+| src/environments | Public build-time API URLs |
+| src/styles | --sl-* semantic tokens, reset, typography, utilities and theme hooks |
+
+Do not add parallel guards, API/config systems, error handlers or CSS palettes.
+Keep the existing --sl-* variables. Dark-theme hooks are present; a complete
+dark palette is not implemented or verified.
+
+## Prerequisites and branch workflow
+
+- Node 24 LTS, at least 24.15.0. The installed Angular engine range also permits
+  sufficiently recent Node 22/26, but Node 24 is the documented development path.
+- npm 11 (`package.json` declares npm@11.3.0); check `node --version` and
+  `npm --version`. Use the committed package-lock.json.
+- A configured/running backend for real login and data. Trust its local HTTPS
+  certificate on your machine. Backend credentials belong only in its User
+  Secrets/hosting secret store, never in this client.
+
+Work in ai, inspect git status and use `git pull --ff-only origin ai` before
+changes. Preserve unrelated edits, verify before committing and push ai only
+with approval. Integrate through PRs ai → dev → master. Do not directly change
+stable branches as part of AI work or combine backend/frontend edits into one
+repository commit.
+
+## Install and run locally
+
+From this repository's root:
+
+```sh
+npm ci --legacy-peer-deps
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200/`. The development server uses the development API
+URL `https://localhost:7028/api`. Start/configure the backend separately using
+its README and HTTPS launch profile. The Angular CLI is local to the project;
+`npm start` does not require a globally installed ng command.
 
-## Code scaffolding
+The explicit compatibility flag is currently necessary: ngx-toastr 20.0.5
+advertises Angular 21 peers, while this project uses Angular 22. A normal npm ci
+reports ERESOLVE. This flag reproduces the existing lockfile; it does not fix the
+peer incompatibility or guarantee library compatibility. Keep it explicit, do
+not hide it in global npm configuration, and do not delete/regenerate the
+lockfile or perform unrelated major upgrades as a workaround. Resolving the
+library peer support remains a dependency follow-up.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## API configuration and build environments
 
-```bash
-ng generate component component-name
+All services continue to use `src/app/core/config/api.config.ts`; it reads the
+standard Angular build environment rather than a second runtime config system.
+
+| Build | API base URL | Configuration |
+| --- | --- | --- |
+| npm start / development | https://localhost:7028/api | src/environments/environment.development.ts |
+| npm run build / production | /api on the frontend origin | src/environments/environment.ts |
+
+angular.json replaces the environment file for development. To use a different
+local backend port, adjust the development apiBaseUrl. For an existing
+separate-host production setup, set the production apiBaseUrl to the backend's
+HTTPS URL ending in /api before building. Changing a shell environment variable
+after build will not rewrite these bundled URLs.
+
+With production `/api`, the hosting web server must already route `/api` to the
+backend. A static frontend host alone does not provide that route. Configure
+SPA fallback for frontend deep links without sending API paths to index.html.
+For separate hosts, set the backend's exact Cors:AllowedOrigins and
+Email:FrontendBaseUrl to the public frontend origin/URL. CORS settings belong in
+the backend, not a browser secret file. No proxy/deployment infrastructure is
+created by this repository change.
+
+Browser configuration is public: never put SQL strings, R2 credentials, Resend
+tokens or passwords in either environment file, assets or source control.
+Requests use the existing withCredentials interceptor. Preserve HTTPS and
+credentialed CORS; unrelated-site hosting may be affected by browser third-party
+cookie blocking. Do not replace the cookie flow with localStorage tokens.
+
+## Roles and main flows
+
+| Role/area | Routes and behavior |
+| --- | --- |
+| Public/Auth | /, /resources/:id, /login, /register, /forgot-password, /reset-password |
+| Student | /for-me and /my-library; registration creates a Student account |
+| Teacher | /teacher, /teacher/resources/new, /teacher/resources/:id and /edit |
+| Admin | /admin/moderation, /admin/moderation/:id, /admin/users, /admin/users/:id and /edit |
+| Mandatory password change | /change-password while the current user has mustChangePassword=true |
+
+Default post-login destinations are /for-me (Student), /teacher (Teacher) and
+/admin/moderation (Admin). Guards help client navigation; backend authorization
+is still authoritative. /api/auth/me initializes the cookie session. On a failed
+bootstrap /me call, the existing state service falls back to anonymous state;
+retry/session-state redesign is not included here.
+
+Forgot/reset password uses the backend's configured frontend reset URL. Keep the
+email/token query parameters private; do not share reset-page URLs in screenshots
+or issues. A temporary admin password requires a subsequent password change.
+The backend seeds roles only, not demo users or a default administrator login.
+
+## Uploads
+
+The upload service first requests a signed URL from the authenticated API and
+then PUTs the file directly to R2 using the signed Content-Type. API CORS and R2
+bucket CORS are separate configurations. A signed-URL response is not proof that
+the PUT succeeded; verify the upload result. Never expose R2 signing credentials
+in browser configuration or log signed URLs. Real bucket setup, email delivery,
+database migrations and account provisioning are documented in the backend.
+
+## Tests, builds and dependency inspection
+
+```sh
+npm test -- --watch=false
+npm run build
+npm run build -- --configuration development
+npm audit --package-lock-only
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+npm test without the non-watch flag is suitable for interactive development.
+The configured unit-test builder uses Vitest/jsdom; no real backend credentials
+are required for these tests. npm run build creates the production bundle in
+`dist/school-library-client/browser`; do not commit dist, node_modules or caches.
+Production budgets are defined in angular.json. A previous passing build or
+audit does not establish that future package versions are safe.
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-
-## API environments
-
-Use Node 24 LTS (at least 24.15.0) and npm 11. The checked-in lockfile currently
-has ngx-toastr 20 / Angular 22 peer incompatibility. Until a compatible toast
-release is adopted, install explicitly with `npm ci --legacy-peer-deps`; normal
-`npm ci` reports ERESOLVE. No global npm configuration or framework upgrade is
-required. This compatibility exception needs follow-up dependency review.
-
-The existing API_CONFIG reads Angular's build environment:
-
-- `npm start` / development build: `https://localhost:7028/api`.
-- `npm run build` / production: `/api` on the frontend origin. Configure the
-  hosting web server to route `/api` to the backend. This change does not add
-  or configure that infrastructure.
-- For an existing separate-host deployment, set `apiBaseUrl` in
-  `src/environments/environment.ts` to the backend HTTPS URL ending in `/api`
-  before building. Add the frontend's exact origin to backend
-  `Cors:AllowedOrigins` and set `Email:FrontendBaseUrl` to the frontend URL.
-
-Angular's development file replacement is configured in angular.json. Browser
-configuration is public: never put API keys, passwords, R2 credentials or Resend
-tokens in either environment file. API requests retain the existing cookie
-interceptor; cross-origin hosting requires HTTPS and credentialed CORS. Browsers
-may block third-party cookies across unrelated sites; prefer same-site hosting.
-
-Checks: `npm test -- --watch=false` and `npm run build`. Serve development with
-`npm start`; trust the backend's development HTTPS certificate on your machine.
+There is currently no configured E2E target or npm E2E script; `ng e2e` is not an
+available project verification command. Browser review evidence from Sprint 9
+is scoped separately below and is not a persistent end-to-end test suite.
 
 ## API error messages
 
-`core/http/api-error.util.ts` is the single business-error message parser used
-by authentication, teacher resource submission and admin action forms. It reads
-400 validation arrays before ProblemDetails detail/legacy message fields,
-translates common Identity password codes, and maps network failures plus
-401/403/404/409/429 to Bulgarian messages. Other statuses use a contextual safe
-fallback. Raw text/HTML responses and 5xx diagnostics are never displayed.
+`core/http/api-error.util.ts` is the single business-error parser used by auth,
+teacher submission and admin action forms. It reads 400 validation arrays before
+ProblemDetails detail/legacy message fields, translates common Identity codes,
+and maps network/401/403/404/409/429 to Bulgarian messages. Other statuses use
+safe contextual fallbacks; raw HTML/text or 5xx diagnostics are not displayed.
 
-The existing pages retain inline/toast ownership, loading cleanup and routing;
-there is no additional global error interceptor, duplicate toast or automatic
-logout/redirect on request failure. Existing read/view flows already use safe
-fixed messages and resource-not-found states. Login intentionally reports invalid
-credentials for its own 401 instead of a generic expired-session message.
+The backend error contract is ProblemDetails with status/title/detail/instance
+and errors for validation. Legacy 400 message bodies are still understood.
+Business validation text is rendered through Angular text interpolation, not
+innerHTML. Never put submitted passwords, tokens or technical diagnostics into
+those business messages. Login reports invalid credentials for its own 401.
+Pages retain their existing inline/toast ownership and loading cleanup; there
+is no second global error interceptor, duplicate toast or automatic logout or
+redirect for every failed request.
 
-The backend error contract is ProblemDetails (`status`, `title`, `detail`,
-`instance`, and `errors` for validation). The parser still accepts a legacy 400
-message body for compatibility. API validation messages are treated as trusted
-business text and rendered through Angular text interpolation, never innerHTML.
-Do not place exception diagnostics, submitted passwords or reset tokens in those
-business messages. Auth/session bootstrap keeps its existing anonymous fallback
-on a failed /me request; no retry or session-state redesign is included here.
+## Troubleshooting
 
-Tests cover message selection, Identity translation, malformed payloads, 5xx
-redaction and actual change-password form failures/loading cleanup. Use
-`npm test -- --watch=false` and `npm run build` after changes.
+| Symptom | Check |
+| --- | --- |
+| npm ci reports ERESOLVE | The documented Angular/ngx-toastr peer conflict; use the explicit compatibility install command pending a proper library fix |
+| API network/certificate error | Confirm the HTTPS backend is running, trust its certificate locally and match apiBaseUrl to its port |
+| Login then /me returns 401 | Check cookies, credentials, exact backend CORS origin and browser cookie policy; the HTTP-only API profile cannot provide secure-cookie login |
+| Production loads but API returns HTML/404 | Route /api to the backend or configure a separate HTTPS API before building; do not use the SPA fallback for API paths |
+| Deep-link refresh returns 404 | Configure the host's frontend SPA fallback |
+| Password reset link is invalid/expired | Request a fresh link; do not print or share its token |
+| R2 upload fails after URL creation | Check bucket CORS, signed Content-Type, file validation and URL expiry |
+| Protected page redirects to login | Confirm /me succeeds; client guards cannot repair a missing/expired server session |
+| Build fails a size budget | Inspect the affected bundle/style; do not disable budgets without understanding the change |
+
+## CI status
+
+At this documentation step, this frontend branch has no GitHub Actions workflow.
+Frontend CI is planned for Sprint 9 step 9; local passing checks are not evidence
+of a GitHub run. The backend's current workflow runs on dev/master pushes and
+PRs targeting master, not ai pushes. Branch protection and deployment are separate
+owner decisions and are not configured by these docs.
 
 ## UI and accessibility review (Sprint 9)
 
