@@ -70,7 +70,7 @@ standard Angular build environment rather than a second runtime config system.
 | Build | API base URL | Configuration |
 | --- | --- | --- |
 | npm start / development | https://localhost:7028/api | src/environments/environment.development.ts |
-| npm run build / production | /api on the frontend origin | src/environments/environment.ts |
+| npm run build / production | https://api.pmgrz.com/api | src/environments/environment.ts |
 
 angular.json replaces the environment file for development. To use a different
 local backend port, adjust the development apiBaseUrl. For an existing
@@ -78,13 +78,22 @@ separate-host production setup, set the production apiBaseUrl to the backend's
 HTTPS URL ending in /api before building. Changing a shell environment variable
 after build will not rewrite these bundled URLs.
 
-With production `/api`, the hosting web server must already route `/api` to the
-backend. A static frontend host alone does not provide that route. Configure
-SPA fallback for frontend deep links without sending API paths to index.html.
-For separate hosts, set the backend's exact Cors:AllowedOrigins and
-Email:FrontendBaseUrl to the public frontend origin/URL. CORS settings belong in
-the backend, not a browser secret file. No proxy/deployment infrastructure is
-created by this repository change.
+The production frontend at https://obib.pmgrz.com is hosted on Cloudflare Pages;
+its API requests go directly to https://api.pmgrz.com/api on Railway. For example,
+login must POST to https://api.pmgrz.com/api/auth/login, not the Pages /api path
+(which returns 405 for POST). Configure SPA fallback for frontend deep links.
+Set backend Cors:AllowedOrigins and Email:FrontendBaseUrl to
+https://obib.pmgrz.com. The API auth interceptor retains withCredentials=true;
+the two HTTPS subdomains share the same site while requiring explicit CORS.
+CORS settings belong in the backend, not a browser secret file.
+
+After changing the production environment file, rebuild and manually deploy the
+updated frontend to Pages. For Git-connected Pages builds, first merge the commit
+through the normal branch workflow into the configured production branch (master).
+Use npm ci --legacy-peer-deps (or the Cloudflare build
+variable NPM_CONFIG_LEGACY_PEER_DEPS=true for automatic dependency installation),
+build command npm run build, and output directory dist/school-library-client/browser.
+A Cloudflare environment variable alone does not replace the compiled API URL.
 
 Browser configuration is public: never put SQL strings, R2 credentials, Resend
 tokens or passwords in either environment file, assets or source control.
@@ -166,7 +175,7 @@ redirect for every failed request.
 | npm ci reports ERESOLVE | The documented Angular/ngx-toastr peer conflict; use the explicit compatibility install command pending a proper library fix |
 | API network/certificate error | Confirm the HTTPS backend is running, trust its certificate locally and match apiBaseUrl to its port |
 | Login then /me returns 401 | Check cookies, credentials, exact backend CORS origin and browser cookie policy; the HTTP-only API profile cannot provide secure-cookie login |
-| Production loads but API returns HTML/404 | Route /api to the backend or configure a separate HTTPS API before building; do not use the SPA fallback for API paths |
+| Production API returns HTML/404/405 from Pages | Deploy a fresh production build with API base URL https://api.pmgrz.com/api; inspect the login Request URL in Network |
 | Deep-link refresh returns 404 | Configure the host's frontend SPA fallback |
 | Password reset link is invalid/expired | Request a fresh link; do not print or share its token |
 | R2 upload fails after URL creation | Check bucket CORS, signed Content-Type, file validation and URL expiry |

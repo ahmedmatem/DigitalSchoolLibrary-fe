@@ -1,5 +1,4 @@
-// Production uses the API on the same origin (the web server routes /api).
-// For a separate API host, set its HTTPS /api URL here before building.
+// Cloudflare Pages frontend calls the Railway API on its custom HTTPS domain.
 export const environment = {
-  apiBaseUrl: '/api',
+  apiBaseUrl: 'https://api.pmgrz.com/api',
 } as const;
