@@ -75,14 +75,20 @@
   .teacher-resource-details__placeholder {
     display: block;
     width: 100%;
-    height: 300px;
     border: 1px solid var(--sl-color-border);
     border-radius: 18px;
     overflow: hidden;
   }
 
   img {
-    object-fit: cover;
+    height: auto;
+    max-height: 580px;
+    object-fit: contain;
+    background: var(--sl-color-surface-subtle);
+  }
+
+  .teacher-resource-details__placeholder {
+    height: 300px;
   }
 }
 
@@ -234,7 +240,6 @@
   }
 
   .teacher-resource-details__preview {
-    img,
     .teacher-resource-details__placeholder {
       height: auto;
       aspect-ratio: 420 / 300;
@@ -269,7 +274,6 @@
   .teacher-resource-details__preview {
     width: 100%;
 
-    img,
     .teacher-resource-details__placeholder {
       aspect-ratio: 362 / 238;
     }
