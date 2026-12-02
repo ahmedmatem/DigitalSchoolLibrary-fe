@@ -12,7 +12,7 @@ h2 { color: var(--sl-color-primary); font-size: 20px; }
 .panel { padding: var(--sl-space-5); border: 1px solid var(--sl-color-border); border-radius: var(--sl-radius-lg); background: var(--sl-color-surface); }
 .summary { display: grid; grid-template-columns: 320px 1fr; gap: 36px; }
 .cover { display: grid; align-content: center; gap: var(--sl-space-4); min-height: 250px; padding: var(--sl-space-5); overflow: hidden; border-radius: var(--sl-radius-md); color: var(--sl-color-primary); background: var(--sl-color-resource-cover); }
-.cover img { width: 100%; height: 100%; object-fit: cover; }
+.cover img { display: block; width: 100%; height: auto; max-height: 580px; object-fit: contain; }
 .cover strong { font-size: 24px; }
 .summary__content h2 { color: var(--sl-color-text-primary); font-size: 24px; }
 .summary__content > p { margin-top: var(--sl-space-3); color: var(--sl-color-text-secondary); line-height: 1.5; }

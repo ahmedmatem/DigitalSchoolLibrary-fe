@@ -51,7 +51,6 @@
   display: block;
 
   width: 100%;
-  height: 300px;
 
   border: 1px solid var(--sl-color-border);
   border-radius: 18px;
@@ -62,12 +61,16 @@
 }
 
 .resource-details__cover-image {
-  object-fit: cover;
+  height: auto;
+  max-height: 580px;
+  object-fit: contain;
+  background: var(--sl-color-surface-subtle);
 }
 
 .resource-details__cover-placeholder {
   display: grid;
   place-items: center;
+  height: 300px;
 
   background: var(--sl-color-surface-subtle);
 
@@ -359,7 +362,6 @@
     width: 100%;
   }
 
-  .resource-details__cover-image,
   .resource-details__cover-placeholder {
     height: auto;
     aspect-ratio: 420 / 300;
@@ -395,14 +397,11 @@
 
   .resource-details__cover-image,
   .resource-details__cover-placeholder {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 362 / 238;
-
     border-radius: 16px;
   }
 
   .resource-details__cover-placeholder {
+    aspect-ratio: 362 / 238;
     svg {
       width: 52px;
       height: 52px;
