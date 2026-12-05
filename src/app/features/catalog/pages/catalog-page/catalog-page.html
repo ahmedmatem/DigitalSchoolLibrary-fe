@@ -5,7 +5,10 @@
     <!-- =====================================================
          HERO
     ====================================================== -->
-    <section class="catalog__hero">
+    <section
+      class="catalog__hero"
+      [class.catalog__hero--educational]="isEducational()"
+    >
 
       <p class="catalog__eyebrow">
         {{ isEducational() ? 'ДИГИТАЛНА УЧИЛИЩНА БИБЛИОТЕКА' : 'Е-БИБЛИОТЕКА' }}
