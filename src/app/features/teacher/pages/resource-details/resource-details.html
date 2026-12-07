@@ -168,7 +168,7 @@
                 (click)="openResource()"
               >
                 <svg lucideExternalLink aria-hidden="true"></svg>
-                {{ openingResource() ? 'Отваряне...' : 'Отвори ресурса' }}
+                {{ openingResource() ? 'Отваряне...' : item.fileFormat === 'epub' ? 'Чети онлайн' : 'Отвори ресурса' }}
               </button>
             }
 

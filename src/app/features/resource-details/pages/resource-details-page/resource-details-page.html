@@ -145,7 +145,7 @@
                 (click)="openResource()"
               >
                 <svg lucideBookOpen aria-hidden="true"></svg>
-                Отвори ресурса
+                {{ item.fileFormat === 'epub' ? 'Чети онлайн' : 'Отвори ресурса' }}
               </button>
 
               <button

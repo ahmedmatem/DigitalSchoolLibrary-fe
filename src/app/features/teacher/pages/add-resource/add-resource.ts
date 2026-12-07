@@ -177,10 +177,12 @@ export class AddResource {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0] ?? null;
 
+    if (file?.name.toLowerCase().endsWith('.epub')) this.form.controls.resourceType.setValue(ResourceType.Other);
     if (file) {
       const validationError = getResourceFileValidationError(
         file,
-        this.form.controls.resourceType.value
+        this.form.controls.resourceType.value,
+        this.form.controls.collectionType.value
       );
 
       if (validationError) {
@@ -211,7 +213,8 @@ export class AddResource {
     const fileValidationError = selectedFile
       ? getResourceFileValidationError(
           selectedFile,
-          this.form.controls.resourceType.value
+          this.form.controls.resourceType.value,
+          this.form.controls.collectionType.value
         )
       : null;
 
@@ -354,7 +357,7 @@ export class AddResource {
 
       const selectedFile = this.selectedFile();
       const validationError = selectedFile
-        ? getResourceFileValidationError(selectedFile, type)
+        ? getResourceFileValidationError(selectedFile, type, this.form.controls.collectionType.value)
         : null;
 
       if (validationError) {

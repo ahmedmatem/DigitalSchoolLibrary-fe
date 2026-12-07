@@ -16,7 +16,7 @@ export class UploadApiService {
     file: File,
     kind: StoredFileKind
   ): Observable<PresignedUpload> {
-    const contentType = file.type || 'application/octet-stream';
+    const contentType = file.name.toLowerCase().endsWith('.epub') ? 'application/epub+zip' : file.type || 'application/octet-stream';
 
     return this.http.post<PresignedUpload>(
       `${API_CONFIG.baseUrl}/files/upload-url`,

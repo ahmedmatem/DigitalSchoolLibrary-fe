@@ -4,6 +4,7 @@ import { ResourceModerationStatus } from './resource-moderation-status.model';
 import { ResourceCollectionType } from './resource-collection-type.model';
 
 export interface ManagementResourceDetails {
+  fileFormat?: string | null;
   id: string;
   title: string;
   description: string;

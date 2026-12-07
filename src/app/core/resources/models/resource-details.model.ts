@@ -2,6 +2,7 @@ import { ResourceType, } from '../../models/resource-type.model';
 import { ResourceCollectionType } from './resource-collection-type.model';
 
 export interface ResourceDetails {
+  fileFormat?: string | null;
   id: string;
   title: string;
   description: string;

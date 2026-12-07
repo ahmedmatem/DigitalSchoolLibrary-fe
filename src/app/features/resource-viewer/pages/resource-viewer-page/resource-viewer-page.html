@@ -166,6 +166,7 @@
       class="resource-viewer__metadata"
       aria-label="Информация за ресурса"
     >
+      @if (item.subjectName) {
       <span
         class="
           resource-viewer__chip
@@ -174,6 +175,7 @@
       >
         {{ item.subjectName }}
       </span>
+      }
 
       <span
         class="
@@ -181,7 +183,7 @@
           resource-viewer__chip--primary
         "
       >
-        {{ getResourceTypeLabel(item.type) }}
+        {{ epub() ? 'EPUB' : getResourceTypeLabel(item.type) }}
       </span>
 
       @if (item.categoryName) {
@@ -205,6 +207,15 @@
 
       @if (resourceUrl()) {
 
+        @if (epub()) {
+          @defer {
+            <sl-epub-viewer [url]="resourceUrl()!" />
+          } @loading {
+            <p role="status">Зареждане на четеца…</p>
+          } @error {
+            <p role="alert">Четецът не може да се зареди. Презаредете страницата.</p>
+          }
+        } @else {
         @switch (item.type) {
 
           @case (ResourceType.PdfDocument) {
@@ -236,6 +247,7 @@
             />
           }
 
+        }
         }
 
       }

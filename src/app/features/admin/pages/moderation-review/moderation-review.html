@@ -23,7 +23,7 @@
             @if (item.fileStorageKey) {
               <button type="button" class="secondary" [disabled]="downloading()" (click)="downloadResource()">{{ downloading() ? 'Сваляне…' : 'Свали ресурса' }}</button>
             }
-            <button type="button" class="primary" [disabled]="opening()" (click)="openResource()">{{ opening() ? 'Отваряне…' : 'Отвори ресурса' }}</button>
+            <button type="button" class="primary" [disabled]="opening()" (click)="openResource()">{{ opening() ? 'Отваряне…' : item.fileFormat === 'epub' ? 'Чети онлайн' : 'Отвори ресурса' }}</button>
           </div>
         }
       </section>

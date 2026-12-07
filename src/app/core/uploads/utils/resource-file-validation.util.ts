@@ -1,8 +1,10 @@
+import { ResourceCollectionType } from '../../resources/models/resource-collection-type.model';
 import {
   ResourceType,
 } from '../../models/resource-type.model';
 
 export const RESOURCE_FILE_ACCEPT = [
+  '.epub',
   '.pdf',
   '.doc',
   '.docx',
@@ -25,6 +27,7 @@ const VIDEO_CONTENT_TYPES: Readonly<Record<string, string>> = {
 };
 
 const ALLOWED_DOCUMENT_EXTENSIONS = new Set([
+  '.epub',
   '.pdf',
   '.doc',
   '.docx',
@@ -44,9 +47,16 @@ export interface ResourceFileDescriptor {
 
 export function getResourceFileValidationError(
   file: ResourceFileDescriptor,
-  resourceType: ResourceType | null
+  resourceType: ResourceType | null,
+  collectionType: ResourceCollectionType = ResourceCollectionType.ELibrary
 ): string | null {
   const extension = getExtension(file.name);
+  if (extension === '.epub') {
+    if (collectionType !== ResourceCollectionType.ELibrary) return 'EPUB книги се качват само в Е-библиотеката.';
+    if (resourceType !== null && resourceType !== ResourceType.Other) return 'За EPUB книга изберете тип „Друго“.';
+    if (file.size > MAX_DOCUMENT_FILE_SIZE) return 'EPUB файлът не трябва да надвишава 50 MB.';
+    return null; // Content and archive safety are verified by the API after the R2 upload.
+  }
   const expectedVideoContentType = VIDEO_CONTENT_TYPES[extension];
   const isVideoFile = !!expectedVideoContentType || file.type.startsWith('video/');
 
@@ -71,7 +81,7 @@ export function getResourceFileValidationError(
   }
 
   if (!ALLOWED_DOCUMENT_EXTENSIONS.has(extension)) {
-    return 'Разрешени са PDF, Word, PowerPoint, Excel, TXT, ZIP, MP4 и WebM файлове.';
+    return 'Разрешени са EPUB (Е-библиотека), PDF, Word, PowerPoint, Excel, TXT, ZIP, MP4 и WebM файлове.';
   }
 
   if (file.size > MAX_DOCUMENT_FILE_SIZE) {

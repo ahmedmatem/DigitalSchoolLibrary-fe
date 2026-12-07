@@ -1,0 +1,34 @@
+@if (loading()) {
+  <p role="status" aria-busy="true">Зареждане на книгата…</p>
+} @else if (error()) {
+  <p class="reader-error" role="alert">{{ error() }}</p>
+} @else if (book(); as item) {
+  <section class="epub-reader" aria-label="EPUB четец">
+    <div class="reader-toolbar">
+      <details class="reader-toc">
+        <summary>Съдържание</summary>
+        <nav aria-label="Глави на книгата">
+          @for (chapter of item.chapters; track $index) {
+            <button type="button" [attr.aria-current]="index() === $index ? 'location' : null" (click)="selectChapter('' + $index)">{{ chapter.title }}</button>
+          }
+        </nav>
+      </details>
+      <label class="reader-chapter">Глава
+        <select [value]="index()" (change)="selectChapter($any($event.target).value)">
+          @for (chapter of item.chapters; track $index) { <option [value]="$index">{{ chapter.title }}</option> }
+        </select>
+      </label>
+      <div class="reader-font" role="group" aria-label="Размер на текста">
+        <button type="button" aria-label="Намали текста" [disabled]="fontSize() <= 80" (click)="resizeText(-1)">A−</button>
+        <span aria-live="polite">{{ fontSize() }}%</span>
+        <button type="button" aria-label="Увеличи текста" [disabled]="fontSize() >= 180" (click)="resizeText(1)">A+</button>
+      </div>
+    </div>
+    <p class="reader-progress" aria-live="polite">Глава {{ index() + 1 }} от {{ item.chapters.length }}: {{ chapter()?.title }}</p>
+    <div class="reader-navigation" role="group" aria-label="Навигация в книгата">
+      <button type="button" [disabled]="index() === 0" (click)="move(-1)">Назад</button>
+      <button type="button" [disabled]="index() === item.chapters.length - 1" (click)="move(1)">Напред</button>
+    </div>
+    <iframe class="reader-frame" title="Съдържание на книгата" sandbox="" referrerpolicy="no-referrer" [srcdoc]="document()"></iframe>
+  </section>
+}

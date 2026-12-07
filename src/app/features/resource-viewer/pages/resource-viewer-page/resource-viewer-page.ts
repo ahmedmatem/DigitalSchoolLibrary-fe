@@ -39,12 +39,17 @@ import { GenericViewer } from '../../components/generic-viewer/generic-viewer';
 import { ExternalLinkViewer } from '../../components/external-link-viewer/external-link-viewer';
 import { Button } from '../../../../shared/ui/button/button';
 
+import { EpubViewer } from '../../components/epub-viewer/epub-viewer';
+import { API_CONFIG } from '../../../../core/config/api.config';
+import { isEpubFormat } from '../../utils/epub-format';
+
 type ViewerResource = ResourceDetails | ManagementResourceDetails;
 
 @Component({
   selector: 'sl-resource-viewer-page',
   standalone: true,
   imports: [
+    EpubViewer,
     PdfViewer, 
     VideoViewer, 
     GenericViewer, 
@@ -72,6 +77,8 @@ export class ResourceViewerPage {
   readonly resource = signal<ViewerResource | null>(null);
 
   readonly resourceUrl = signal<string | null>(null);
+
+  readonly epub = signal(false);
 
   readonly loading = signal(true);
 
@@ -130,6 +137,7 @@ export class ResourceViewerPage {
 
     this.resource.set(null);
     this.resourceUrl.set(null);
+    this.epub.set(false);
 
     this.error.set(null);
     this.notFound.set(false);
@@ -204,6 +212,8 @@ export class ResourceViewerPage {
 
         error: (error: HttpErrorResponse) => {
           this.loading.set(false);
+          if (error.status === 401) { this.unauthorized.set(true); return; }
+          if (error.status === 403) { this.error.set('Нямате достъп до този ресурс.'); return; }
 
           if (error.status === 404) {
             this.notFound.set(true);
@@ -230,9 +240,11 @@ export class ResourceViewerPage {
       )
       .subscribe({
         next: result => {
-          this.resourceUrl.set(
-            result.url
-          );
+          const epub = isEpubFormat(result.fileFormat);
+          this.epub.set(epub);
+          this.resourceUrl.set(epub
+            ? `${API_CONFIG.baseUrl}/resources/${resourceId}/${this.managementMode ? 'manage-epub' : 'epub'}`
+            : result.url);
 
           this.loading.set(false);
         },
